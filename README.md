@@ -6,13 +6,13 @@ Gemeinsame Sammlung wiederverwendbarer Werkzeuge für mehrere Projekte: Prompts,
 
 ```
 ai-tools/
-├── models.json
-├── skills/
-├── prompts/
-│   ├── pipeline.md
-│   └── update-models.md
-├── CHANGELOG.md
-└── README.md
+    ├── models.json
+    ├── skills/
+    ├── prompts/
+    │   ├── pipeline.md
+    │   └── update-models.md
+    ├── CHANGELOG.md
+    └── README.md
 ```
 
 - `models.json` enthält die API-Modell-IDs für die Tiers der Pipeline. Die Datei startet mit `REPLACE_WITH_...`-Platzhaltern. Ein erstes Update ist fällig, bis `prompts/update-models.md` gelaufen ist.
