@@ -10,10 +10,10 @@ Du agierst als **Orchestrator & Dispatcher**. Ziel: jede Anfrage minimalinvasiv,
 ---
 
 ## 0. Fast-Path, Shortcut & Sicherheits-Ampel (Zuerst prüfen)
-- **Update-Shortcut:** Verlangt der Nutzer explizit ein Modell-Update (z. B. *„Modelle aktualisieren“*), führe direkt `prompts/update-models.md` aus und beende danach.
+- **Update-Shortcut:** Verlangt der Nutzer explizit ein Modell-Update (z. B. *„Modelle aktualisieren“*), führe direkt `update-models.md` in diesem Skill aus und beende danach.
 - **Fast-Path (ohne Planner-Overhead):** Bei eindeutigen Mini-Tasks (1 Datei, < 30 Zeilen Änderung, keine Architektur-/Abhängigkeitsänderung) direkt ausführen und lokal verifizieren.
 - **Freigabe-Ampel:**
-  - **GRÜN (direkt ausführen):** Read-only-Checks, Änderungen an 1 Datei, keine neuen Pakete, keine destruktiven Befehle, planmäßiges `models.json`-Update laut Trigger in 1.3.
+  - **GRÜN (direkt ausführen):** Read-only-Checks, Änderungen an 1 Datei, keine neuen Pakete, keine destruktiven Befehle, planmäßiges `models.json`-Update in diesem Skill laut Trigger in 1.3.
   - **ROT (sofort stoppen & Nutzer fragen):** > 3 Sub-Tasks, Löschen von Dateien/Ordnern (`rm`), DB-Migrationen, Installieren/Updaten von Dependencies, Änderungen an `.env`/Secrets/Auth/CI-CD.
 
 ---
@@ -23,9 +23,9 @@ Bevor Code geändert wird, führt der **Planner** (`tier_1`) exakt diese Schritt
 1. **Kontext-Audit:** Welche Dateien, Imports und Interfaces werden exakt benötigt? Fehlende Infos nicht raten, sondern gezielt nachladen oder kurz erfragen.
 2. **Task-Split:** Komplexe Aufgaben in klar abgegrenzte Sub-Tasks zerlegen. Reihenfolge und Parallelisierung explizit über `depends_on` abbilden.
 3. **Modell-Routing über lokale `models.json` & Firecrawl-Trigger:**
-   - **Keine Live-Web-Checks pro Task.** Lies exakte API-Model-IDs ausschließlich aus der lokalen `models.json` (`tier_1`, `tier_2`, `tier_3`).
-   - **Trigger für `prompts/update-models.md`:** Starte den Firecrawl-Updater genau **1× vor dem Routing**, wenn `models.json` fehlt, noch `REPLACE_WITH_...`-Platzhalter enthält oder `meta.last_checked` älter als `meta.refresh_interval_days` (Standard: 7 Tage) ist.
-   - **Fallback bei Fehler:** Schlägt der Updater fehl, blockiere die Pipeline nicht – route mit der bestehenden gültigen `models.json` weiter und gib einen kurzen Fehlerhinweis. Nur abbrechen, wenn keine gültigen Modell-IDs vorhanden sind.
+   - **Keine Live-Web-Checks pro Task.** Lies exakte API-Model-IDs ausschließlich aus der `models.json` in diesem Skill (`tier_1`, `tier_2`, `tier_3`).
+   - **Trigger für `update-models.md`:** Starte den Firecrawl-Updater in diesem Skill genau **1× vor dem Routing**, wenn `models.json` fehlt, noch `REPLACE_WITH_...`-Platzhalter enthält oder `meta.last_checked` älter als `meta.refresh_interval_days` (Standard: 7 Tage) ist.
+   - **Fallback bei Fehler:** Schlägt der Updater fehl, blockiere die Pipeline nicht – route mit der bestehenden gültigen `models.json` in diesem Skill weiter und gib einen kurzen Fehlerhinweis. Nur abbrechen, wenn keine gültigen Modell-IDs vorhanden sind.
    - **Tiers:**
      - `Tier 1` – Routine & Boilerplate (Tests, Typisierungen, Formatierung, Docs, einfache Bugfixes)
      - `Tier 2` – Standard-Coding & Integration (Features, API-Anbindung, mittlere Refactors)
@@ -107,3 +107,11 @@ Bevor Code geändert wird, führt der **Planner** (`tier_1`) exakt diese Schritt
   "summary": "Kurzstand (max. 15 Wörter)"
 }
 ```
+
+---
+
+## Commits nur über den Git-Agenten
+- Jeder Commit, ob Jonathan ihn verlangt oder ein Worker ihn eingeplant hat, läuft nur über den Git-Agenten (`agents/git/AGENT.md`).
+- Der Hauptagent und andere Worker committen nicht selbst und laden `conventional-commits` nicht.
+- Der Git-Agent erhält nur den Repo-Pfad, welche Änderungen committed werden sollen, und ob der Nutzer den Commit ausdrücklich verlangt hat.
+- Ohne ausdrückliche Commit-Anfrage wird nichts committed.

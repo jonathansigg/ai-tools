@@ -1,11 +1,11 @@
 # Aufgabe: `models.json` via Firecrawl aktualisieren
 
-Du aktualisierst die lokale `models.json` anhand aktueller Rankings von `[https://whichmodel.io/](https://whichmodel.io/)`. Halte Tool-Calls und Token-Verbrauch minimal.
+Du aktualisierst die `models.json` in diesem Pipeline-Skill anhand aktueller Rankings von `[https://whichmodel.io/](https://whichmodel.io/)`. Halte Tool-Calls und Token-Verbrauch minimal.
 
 ---
 
 ## 1. Vorab-Check (Sparsamkeit)
-1. Lies die bestehende `models.json` vollständig ein (falls sie fehlt, lege sie anhand des Templates in **Abschnitt 6** neu an).
+1. Lies die bestehende `models.json` in diesem Skill vollständig ein (falls sie fehlt, lege sie anhand des Templates in **Abschnitt 6** neu an).
 2. Prüfe, ob ein Update nötig ist:
    - `meta.last_checked` ist älter als `meta.refresh_interval_days` (Standard: 7 Tage), **oder**
    - es stehen noch `REPLACE_WITH_...`-Platzhalter drin, **oder**
