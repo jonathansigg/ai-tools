@@ -31,3 +31,5 @@ Den Skill, den Prompt und `models.json` entweder in das Zielprojekt kopieren ode
 - `models.json` im Projektroot
 
 `skills/pipeline/SKILL.md` liest die Modell-IDs aus der lokalen `models.json`. Fehlen gültige IDs oder stehen noch Platzhalter darin, startet die Pipeline zuerst `prompts/update-models.md`. Die Regeln der Pipeline und des Update-Prompts bleiben unverändert; projektspezifisch sind nur Pfade, Verify-Befehle und die Umgebung, in der Firecrawl verfügbar ist.
+
+Die Datei enthält das erforderliche YAML-Frontmatter mit `name` und `description`. Damit lässt sich der Skill mit der Skills CLI direkt von GitHub installieren, ohne lokalen Patch.
