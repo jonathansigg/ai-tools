@@ -2,6 +2,8 @@
 
 ## 2026-12-20
 
+- `models.json` nach `skills/pipeline/models.json` verschoben. `prompts/update-models.md` nach `skills/pipeline/update-models.md` verschoben. Der leere Ordner `prompts/` ist entfernt. Die Pipeline liest Modell-IDs und das Update-Skript aus dem Pipeline-Skill.
+- Commits laufen nur über den Git-Agenten in `agents/git/AGENT.md`. `skills/conventional-commits/SKILL.md` hat `disable-model-invocation: true` und ist nur für diesen Agenten bestimmt. `skills/pipeline/SKILL.md` erhält die Regel, dass der Hauptagent und andere Worker nicht selbst committen und `conventional-commits` nicht laden.
 - `skills/conventional-commits/SKILL.md` als wiederverwendbaren Skill aufgenommen. Er beschreibt Conventional Commits 1.0.0 für Commit-Nachrichten, Typwahl, Breaking Changes, SemVer, Validierung und Changelog-Erzeugung.
 - `README.md` und `skills/README.md` nennen den neuen Skill.
 - `skills/pipeline/SKILL.md` erhält YAML-Frontmatter mit `name` und `description`, damit der Skill ohne lokalen Patch von GitHub installiert werden kann. Der Skill-Körper bleibt unverändert.
