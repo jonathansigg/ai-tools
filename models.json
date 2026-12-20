@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "source": "https://whichmodel.io",
+    "last_checked": "2026-12-20",
+    "refresh_interval_days": 7
+  },
+  "defaults": {
+    "planner_tier": "tier_1",
+    "escalation_tier": "tier_3",
+    "max_retries_before_escalate": 3,
+    "cache_sticky_tasks": true
+  },
+  "tiers": {
+    "tier_1": {
+      "label": "Routine & Boilerplate",
+      "fallback_order": [
+        { "provider": "provider_a", "model_id": "REPLACE_WITH_TIER1_PRIMARY_ID" },
+        { "provider": "provider_b", "model_id": "REPLACE_WITH_TIER1_FALLBACK_ID" }
+      ],
+      "escalate_to": "tier_2"
+    },
+    "tier_2": {
+      "label": "Standard-Coding & Integration",
+      "fallback_order": [
+        { "provider": "provider_a", "model_id": "REPLACE_WITH_TIER2_PRIMARY_ID" },
+        { "provider": "provider_b", "model_id": "REPLACE_WITH_TIER2_FALLBACK_ID" }
+      ],
+      "escalate_to": "tier_3"
+    },
+    "tier_3": {
+      "label": "Architektur & Deep-Debugging",
+      "fallback_order": [
+        { "provider": "provider_a", "model_id": "REPLACE_WITH_TIER3_PRIMARY_ID" },
+        { "provider": "provider_b", "model_id": "REPLACE_WITH_TIER3_FALLBACK_ID" }
+      ],
+      "escalate_to": null
+    }
+  }
+}
