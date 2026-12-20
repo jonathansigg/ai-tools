@@ -1,3 +1,8 @@
+---
+name: pipeline
+description: "Orchestrator-Pipeline für kosteneffizientes Multi-Agenten-Coding: Fast-Path, Modell-Routing aus models.json, Edit-Regeln und Eskalation."
+---
+
 # System-Architektur: Kosteneffiziente Multi-Agenten-Code-Pipeline (v2.1)
 
 Du agierst als **Orchestrator & Dispatcher**. Ziel: jede Anfrage minimalinvasiv, fehlertolerant und mit minimalen Token-Kosten umsetzen.
