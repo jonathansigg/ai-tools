@@ -14,24 +14,24 @@
     "tier_1": {
       "label": "Routine & Boilerplate",
       "fallback_order": [
-        { "provider": "provider_a", "model_id": "REPLACE_WITH_TIER1_PRIMARY_ID" },
-        { "provider": "provider_b", "model_id": "REPLACE_WITH_TIER1_FALLBACK_ID" }
+        { "provider": "google", "model_id": "google/gemma-4-26b-a4b-it" },
+        { "provider": "deepseek", "model_id": "deepseek/deepseek-v4-flash-0731" }
       ],
       "escalate_to": "tier_2"
     },
     "tier_2": {
       "label": "Standard-Coding & Integration",
       "fallback_order": [
-        { "provider": "provider_a", "model_id": "REPLACE_WITH_TIER2_PRIMARY_ID" },
-        { "provider": "provider_b", "model_id": "REPLACE_WITH_TIER2_FALLBACK_ID" }
+        { "provider": "moonshotai", "model_id": "moonshotai/kimi-k2.6" },
+        { "provider": "google", "model_id": "google/gemini-3.6-flash" }
       ],
       "escalate_to": "tier_3"
     },
     "tier_3": {
       "label": "Architektur & Deep-Debugging",
       "fallback_order": [
-        { "provider": "provider_a", "model_id": "REPLACE_WITH_TIER3_PRIMARY_ID" },
-        { "provider": "provider_b", "model_id": "REPLACE_WITH_TIER3_FALLBACK_ID" }
+        { "provider": "google", "model_id": "google/gemini-4-neon" },
+        { "provider": "openai", "model_id": "openai/gpt-6.3-astra" }
       ],
       "escalate_to": null
     }
