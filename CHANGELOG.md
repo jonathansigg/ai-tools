@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+
+- `instructions/` neu: Anweisung `project-workflow` mit `config.json`, Index, `CLAUDE.template.md` und Installationsanleitung.
+
 ## 2026-12-20
 
 - `models.json` nach `skills/pipeline/models.json` verschoben. `prompts/update-models.md` nach `skills/pipeline/update-models.md` verschoben. Der leere Ordner `prompts/` ist entfernt. Die Pipeline liest Modell-IDs und das Update-Skript aus dem Pipeline-Skill.
