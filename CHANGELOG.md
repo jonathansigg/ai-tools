@@ -5,6 +5,7 @@
 - `instructions/` neu: Anweisung `project-workflow` mit `config.json`, Index, `CLAUDE.template.md` und Installationsanleitung.
 - 14 weitere Anweisungen. Aktiv: `git`, `doc`, `task`, `project-manager`, `changelog`. Inaktiv: `rust`, `sqlite`, `ascii`, `bash`, `create-agent`, `cli-ux`, `delegator`, `opentui`, `typescript`.
 - `CLAUDE.template.md` lädt nur noch den Index; Anweisungstexte werden bei Bedarf gelesen, auch `project-workflow`.
+- `project-workflow`: Threads für Large und Critical laufen mit `sonnet, high`; auf `opus` oder stärkeren Modellen nur auf Wunsch (Nachricht oder Projektkonfiguration). Issues nennen die nötigen Anweisungen, der Thread liest sie und gibt den Subagenten die Pfade; fehlt der Abschnitt, wählt er sie aus dem Index. Der planende Thread erstellt nur Tasks und zeigt die Übersicht; Threads und Subagenten starten erst nach ausdrücklichem Go.
 
 ## 2026-12-20
 
