@@ -6,6 +6,30 @@ Anweisungen für Claude Code, die in jedem Projekt gelten. Jede Anweisung hat ei
 - `CLAUDE.template.md`: die `CLAUDE.md`, die die Anweisungen lädt
 - `project-workflow/`: Aufgaben als Issues, ein Thread pro Issue, Subagents mit festem Modell und effort
 
+## Installation per Prompt
+
+Den passenden Prompt in einen neuen Claude-Code-Chat kopieren.
+
+Für alle Projekte auf diesem Rechner:
+
+```text
+Installiere die Anweisungen aus https://github.com/jonathansigg/ai-tools (Ordner instructions/) für alle meine Projekte.
+Klone das Repository in einen temporären Ordner und kopiere instructions/ nach ~/.claude/instructions/.
+Gibt es ~/.claude/CLAUDE.md noch nicht, lege sie aus instructions/CLAUDE.template.md an. Gibt es sie schon, ergänze den Inhalt der Vorlage, ohne Vorhandenes zu ändern.
+Überschreibe keine vorhandenen Dateien. Zeig mir Unterschiede und frag mich.
+Prüfe danach, dass alle @-Verweise in ~/.claude/CLAUDE.md auf vorhandene Dateien zeigen.
+```
+
+Nur für das aktuelle Projekt (auch für Cloud und Team):
+
+```text
+Installiere die Anweisungen aus https://github.com/jonathansigg/ai-tools (Ordner instructions/) in dieses Projekt.
+Klone das Repository in einen temporären Ordner und kopiere instructions/ nach .claude/instructions/.
+Gibt es .claude/CLAUDE.md noch nicht, lege sie aus instructions/CLAUDE.template.md an. Gibt es sie schon, ergänze den Inhalt der Vorlage, ohne Vorhandenes zu ändern.
+Überschreibe keine vorhandenen Dateien. Zeig mir Unterschiede und frag mich.
+Prüfe danach, dass alle @-Verweise in .claude/CLAUDE.md auf vorhandene Dateien zeigen. Committe erst nach meinem OK.
+```
+
 ## Für alle Projekte auf diesem Rechner
 
 Im Wurzelordner dieses Repositories ausführen. Vorhandene Dateien werden nicht überschrieben.

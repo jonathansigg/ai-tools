@@ -28,7 +28,7 @@ ai-tools/
     └── README.md
 ```
 
-- `instructions/` sammelt Anweisungen, die in jedem Projekt gelten, mit Konfiguration pro Projekt. Installation in `instructions/README.md`.
+- `instructions/` sammelt Anweisungen, die in jedem Projekt gelten, mit Konfiguration pro Projekt. Installation per Prompt oder Befehlen in `instructions/README.md`.
 - `skills/pipeline/models.json` enthält die API-Modell-IDs für die Tiers der Pipeline. Die Datei folgt dem Template in `skills/pipeline/update-models.md`.
 - `skills/pipeline/SKILL.md` beschreibt die kosteneffiziente Multi-Agenten-Code-Pipeline: Fast-Path, Modell-Routing über `skills/pipeline/models.json`, Edit-Regeln und Output-Schemas.
 - `skills/conventional-commits/SKILL.md` beschreibt Conventional Commits 1.0.0 für Git-Commit-Nachrichten: Typwahl (`feat`, `fix`, `chore`, `docs` und weitere), Breaking Changes, SemVer-Zuordnung, Validierung und Changelog-Erzeugung. Der Skill hat `disable-model-invocation: true` und ist nur für den Git-Agenten bestimmt.
