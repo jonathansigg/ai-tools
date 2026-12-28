@@ -1,38 +1,40 @@
 # Instructions
 
-Anweisungen für Claude Code, die in jedem Projekt gelten. Jede Anweisung hat einen eigenen Ordner mit `INSTRUCTIONS.md` (Kopf und Text) und `config.json` (Standardwerte und erlaubte Optionen). Beispiele und weiteres Material liegen im selben Ordner.
+Instructions for Claude Code that work in every project. Each one has its own folder with `INSTRUCTIONS.md` (header and text) and `config.json` (defaults and allowed options). Examples and other material go in the same folder.
 
-- `INDEX.md`: alle Anweisungen mit Kurzbeschreibung und Labels
-- `CLAUDE.template.md`: die `CLAUDE.md`, die die Anweisungen lädt
-- `project-workflow/`: Aufgaben als Issues, ein Thread pro Issue, Subagents mit festem Modell und effort
+- `INDEX.md`: all instructions with default state, use and labels
+- `CLAUDE.template.md`: the `CLAUDE.md` that loads the index
+- `<name>/`: one instruction. On by default: `project-workflow`, `git`, `doc`, `task`, `project-manager`, `changelog`. The others are off.
 
-## Installation per Prompt
+Only the index is in context. An instruction's text is read when it is active and matches the task.
 
-Den passenden Prompt in einen neuen Claude-Code-Chat kopieren.
+## Install by prompt
 
-Für alle Projekte auf diesem Rechner:
+Paste the matching prompt into a new Claude Code chat.
 
-```text
-Installiere die Anweisungen aus https://github.com/jonathansigg/ai-tools (Ordner instructions/) für alle meine Projekte.
-Klone das Repository in einen temporären Ordner und kopiere instructions/ nach ~/.claude/instructions/.
-Gibt es ~/.claude/CLAUDE.md noch nicht, lege sie aus instructions/CLAUDE.template.md an. Gibt es sie schon, ergänze den Inhalt der Vorlage, ohne Vorhandenes zu ändern.
-Überschreibe keine vorhandenen Dateien. Zeig mir Unterschiede und frag mich.
-Prüfe danach, dass alle @-Verweise in ~/.claude/CLAUDE.md auf vorhandene Dateien zeigen.
-```
-
-Nur für das aktuelle Projekt (auch für Cloud und Team):
+For all projects on this machine:
 
 ```text
-Installiere die Anweisungen aus https://github.com/jonathansigg/ai-tools (Ordner instructions/) in dieses Projekt.
-Klone das Repository in einen temporären Ordner und kopiere instructions/ nach .claude/instructions/.
-Gibt es .claude/CLAUDE.md noch nicht, lege sie aus instructions/CLAUDE.template.md an. Gibt es sie schon, ergänze den Inhalt der Vorlage, ohne Vorhandenes zu ändern.
-Überschreibe keine vorhandenen Dateien. Zeig mir Unterschiede und frag mich.
-Prüfe danach, dass alle @-Verweise in .claude/CLAUDE.md auf vorhandene Dateien zeigen. Committe erst nach meinem OK.
+Install or update the instructions from https://github.com/jonathansigg/ai-tools (folder instructions/) for all my projects.
+Clone the repository into a temporary folder and copy instructions/ to ~/.claude/instructions/.
+If ~/.claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
+Where an existing file differs, show me the difference and ask before replacing it.
+Afterwards check that every @ reference in ~/.claude/CLAUDE.md points to an existing file.
 ```
 
-## Für alle Projekte auf diesem Rechner
+For the current project only (also for cloud and teams):
 
-Im Wurzelordner dieses Repositories ausführen. Vorhandene Dateien werden nicht überschrieben.
+```text
+Install or update the instructions from https://github.com/jonathansigg/ai-tools (folder instructions/) in this project.
+Clone the repository into a temporary folder and copy instructions/ to .claude/instructions/.
+If .claude/CLAUDE.md does not exist, create it from instructions/CLAUDE.template.md. If it exists, replace its old instructions section with the template and keep everything else. No instruction text may be imported with @, only the index.
+Where an existing file differs, show me the difference and ask before replacing it.
+Afterwards check that every @ reference in .claude/CLAUDE.md points to an existing file. Commit only after my OK.
+```
+
+## Install by command
+
+Fresh installs only: existing files are kept, so use the prompt above to update. Run in the root of this repository.
 
 ```bash
 mkdir -p ~/.claude
@@ -40,11 +42,7 @@ cp -rn instructions ~/.claude/
 cp -n instructions/CLAUDE.template.md ~/.claude/CLAUDE.md
 ```
 
-Gibt es `~/.claude/CLAUDE.md` schon, den Inhalt von `CLAUDE.template.md` von Hand ergänzen.
-
-## In ein einzelnes Projekt (Cloud, Team)
-
-Im Zielprojekt ausführen, `AI_TOOLS` ist der Pfad zu diesem Repository. Danach `.claude/` committen.
+Into a single project, with `AI_TOOLS` set to the path of this repository. Commit `.claude/` afterwards.
 
 ```bash
 mkdir -p .claude
@@ -52,16 +50,17 @@ cp -rn "$AI_TOOLS/instructions" .claude/
 cp -n "$AI_TOOLS/instructions/CLAUDE.template.md" .claude/CLAUDE.md
 ```
 
-## Pro Projekt anpassen
+## Adjust per project
 
-`.claude/instructions.json` enthält nur die Abweichungen von `config.json`. `.claude/instructions.local.json` gilt nur lokal und wird nicht committet.
+`.claude/instructions.json` holds only what differs from `config.json`. `.claude/instructions.local.json` applies only to you and is not committed.
 
 ```json
 {
   "instructions": {
+    "rust": { "active": true },
     "project-workflow": { "taskStore": "file" }
   }
 }
 ```
 
-Abschalten: `"active": false`.
+`"active": false` switches an instruction off.

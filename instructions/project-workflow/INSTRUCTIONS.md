@@ -92,6 +92,7 @@ Every issue is understandable without the previous chat.
    - **Context:** relevant files, what is known, what has been ruled out
    - **Boundaries:** what it may change
    - **Done when:** a verifiable criterion
+   - **Instructions:** absolute paths of the active instructions to read
    - **Return:** result, evidence (file:line, test output), open points
 5. Run independent subtasks in parallel and dependent ones in sequence. Each file has at most one writing subagent at a time.
 6. The reviewer has implemented nothing itself and receives the requirements, not your assessment.

@@ -3,6 +3,8 @@
 ## 2026-12-28
 
 - `instructions/` neu: Anweisung `project-workflow` mit `config.json`, Index, `CLAUDE.template.md` und Installationsanleitung.
+- 14 weitere Anweisungen. Aktiv: `git`, `doc`, `task`, `project-manager`, `changelog`. Inaktiv: `rust`, `sqlite`, `ascii`, `bash`, `create-agent`, `cli-ux`, `delegator`, `opentui`, `typescript`.
+- `CLAUDE.template.md` lädt nur noch den Index; Anweisungstexte werden bei Bedarf gelesen, auch `project-workflow`.
 
 ## 2026-12-20
 
