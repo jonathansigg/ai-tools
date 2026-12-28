@@ -109,7 +109,7 @@ Every issue is understandable without the previous chat.
 ## 4. Completion
 
 - Tick off the fulfilled criteria and comment on the issue: result, verification, open points, models and effort levels actually used.
-- With GitHub: open a pull request with `Closes #<no.>`. Merge only after I approve.
+- With GitHub: open a pull request with `Closes #<no.>` and merge it without asking me. If a criterion is not met, write `Refs #<no.>` instead, so the issue stays open. If GitHub blocks the merge, report it; do not bypass it. If `autoMerge` is false, merge only after I approve.
 - Without GitHub: update the entry in `TASKS.md`.
 - If a criterion is not met, the task stays open.
 
